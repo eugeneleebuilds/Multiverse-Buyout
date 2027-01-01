@@ -9,7 +9,7 @@ A 3D game about private equity. You start with $20 at a garbage dump, buy a busi
 * Nine places to play, each with its own rule
 * A daily deal and matches against a friend
 
-To play it, download the project and open `index.html` in a browser.
+Play it in your browser: https://eugeneleebuilds.github.io/Multiverse-Buyout/
 
 The How the game works page on the title screen has the full story, with every equation, where the numbers come from and how it was made.
 
