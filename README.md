@@ -11,7 +11,7 @@ A 3D game about private equity. You start with $20 at a garbage dump, buy a busi
 
 Play it in your browser: https://eugeneleebuilds.github.io/Multiverse-Buyout/
 
-The How the game works page on the title screen has the full story, with every equation, where the numbers come from and how it was made.
+The How the game works page on the title screen has every equation and where the numbers come from.
 
 Made with JavaScript, Three.js, GLSL, HTML and CSS.
 
