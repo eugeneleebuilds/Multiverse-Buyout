@@ -1,0 +1,10 @@
+{
+  "name": "multiverse-buyout",
+  "version": "1.0.0",
+  "description": "A 3D strategy game about private equity",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test"
+  }
+}

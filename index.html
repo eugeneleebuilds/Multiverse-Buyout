@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Multiverse Buyout</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <meta
+      name="description"
+      content="A 3D strategy game about private equity. Start with $20 at a garbage dump and buy your way to a yacht."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+    />
+  </head>
+  <body>
+    <canvas
+      id="c"
+      role="img"
+      aria-label="A dark 3D boardroom. Rivals stand around a table that holds a map of the company."
+    ></canvas>
+    <div id="tags" aria-live="polite"></div>
+    <div id="warp"></div>
+    <p id="key" hidden></p>
+    <div id="star" hidden aria-live="polite"></div>
+    <div id="hud">
+      <h1 id="ttl">Multiverse Buyout</h1>
+      <ol id="stg" aria-label="Stages"></ol>
+    </div>
+    <button id="me" data-a="me" hidden></button>
+    <div id="race" hidden></div>
+    <div id="files" hidden></div>
+    <button id="title" data-a="press" hidden>
+      <strong>Multiverse Buyout</strong
+      ><span
+        >You have $20 and you live at a dump. Buy stuff, sell it for more, and try to end up on a
+        yacht.</span
+      ><em>Press start</em>
+    </button>
+    <button data-a="about" id="abt">How the game works</button>
+    <div id="tools">
+      <button id="tog" data-a="view" hidden>Show the company</button
+      ><button data-a="rooms">Room</button><button data-a="dlg" data-v="dNum">Numbers</button
+      ><button data-a="dlg" data-v="dRule">Rules</button
+      ><button data-a="mute" id="mute" aria-pressed="true">Sound on</button>
+    </div>
+    <dialog id="dGame" aria-label="A quick game">
+      <button data-a="shut" data-v="dGame">Close</button>
+      <div id="gmB"></div>
+    </dialog>
+    <dialog id="dAbout" aria-label="How the game works">
+      <button data-a="shut" data-v="dAbout">Close</button>
+      <div id="abB"></div>
+    </dialog>
+    <dialog id="dBiz" aria-label="Every business">
+      <button data-a="shut" data-v="dBiz">Close</button>
+      <h2>Every business</h2>
+      <p class="soft" style="margin: 10px 0 14px">
+        Bigger businesses unlock as you get more money. You can always go back and buy a smaller
+        one.
+      </p>
+      <div id="bzB"></div>
+    </dialog>
+    <dialog id="dMemo" aria-label="Deal memo">
+      <button data-a="shut" data-v="dMemo">Close</button>
+      <div id="mmB"></div>
+    </dialog>
+    <dialog id="dShare" aria-label="Result card">
+      <button data-a="shut" data-v="dShare">Close</button>
+      <div id="shB"></div>
+    </dialog>
+    <div id="fin" hidden aria-live="polite"></div>
+    <section id="dock" aria-label="Your move"></section>
+    <dialog id="dMe" aria-label="Your player">
+      <button data-a="shut" data-v="dMe">Close</button>
+      <div id="meB"></div>
+    </dialog>
+    <dialog id="dRoom" aria-label="Places you can meet">
+      <button data-a="shut" data-v="dRoom">Close</button>
+      <h2>Where you do business</h2>
+      <p class="soft" style="margin-top: 10px">
+        You unlock these as you make money. If you lose it they lock again.
+      </p>
+      <div id="rl"></div>
+      <button data-a="tour" style="margin-top: 16px; float: none">Tour all nine places</button>
+    </dialog>
+    <dialog id="dNum" aria-label="Numbers">
+      <button data-a="shut" data-v="dNum">Close</button>
+      <section class="det" id="det">
+        <h2 id="uT"></h2>
+        <p class="soft" id="uS" style="margin-top: 10px; max-width: 65ch"></p>
+        <div class="row">
+          <button data-j="best">Best</button><button data-j="mid">Middle</button
+          ><button data-j="worst">Worst</button><button data-j="rand">Surprise me</button>
+        </div>
+        <button data-a="xp" id="xpT" style="margin-top: 16px">Expert view</button>
+        <div id="xpB" hidden></div>
+        <div class="two" id="smp">
+          <div>
+            <h3>Year by year</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Profit (EBITDA)</th>
+                  <th>Debt</th>
+                  <th>Debt ÷ profit</th>
+                </tr>
+              </thead>
+              <tbody id="yr"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3 id="bT">Where the money came from</h3>
+            <div id="br"></div>
+          </div>
+        </div>
+      </section>
+    </dialog>
+    <dialog id="dTerm" aria-label="What this word means">
+      <button data-a="shut" data-v="dTerm">Close</button>
+      <div id="tmB"></div>
+    </dialog>
+    <dialog id="dRule" aria-label="Rules">
+      <button data-a="shut" data-v="dRule">Close</button>
+      <section class="how">
+        <h2>How to play</h2>
+        <button data-a="about" style="float: none; margin-top: 14px">How the game works</button>
+        <ol class="short">
+          <li><b>Pick a business</b> and how much of your money you want to risk.</li>
+          <li><b>Look through the files</b> and figure out what the seller is hiding.</li>
+          <li><b>Outbid the Hawk and the Bull</b> without paying way too much.</li>
+          <li>
+            <b>Answer three questions</b> from your investors. Good answers get you a cheaper loan.
+          </li>
+          <li><b>Run it for five years and sell it.</b> Try to end up with more than the Hawk.</li>
+        </ol>
+        <p class="soft">If a word has dots under it you can tap it to see what it means.</p>
+        <details>
+          <summary>All the rules</summary>
+          <div>
+            <p>
+              <b>How the years work</b>Every year is one of four kinds. Easy money, steady grind,
+              hard times or a nightmare. You play five years, so there are 1,024 ways it can go, and
+              every star you see in space is one of them. When a year is over, the stars that can't
+              happen anymore turn off.
+            </p>
+            <p>
+              <b>Luck</b>Your luck gets picked when the deal starts. If you rewind a year and try
+              something else you still get the same kind of year, which is nice because you can see
+              what your choice really did.
+            </p>
+            <p>
+              <b>The auction</b>Everybody writes down a first offer in secret and then they all get
+              opened. Then each of you gets one trick. Then everybody writes a last offer, and if
+              you win you pay whatever you wrote. The Hawk and the Bull both have a max they won't
+              go over. The Owl has a minimum she won't go under, and she also cares if she trusts
+              you, so sometimes the highest offer still loses. If nobody gets to her minimum she
+              just keeps the company.
+            </p>
+            <p>
+              <b>The hidden problem</b>There's always one thing wrong with the business and the
+              seller won't tell you. There are eight things it could be, and the game narrows it
+              down to four for you. You get to open three files, or only two if you're going all in.
+              If you find it the seller pays for half, or drops the price if the profit was fake. If
+              you don't find it, your forecast looks better than it should until the problem shows
+              up.
+            </p>
+            <p>
+              <b>Raising prices</b>Some customers leave every time you raise prices. Going over 3%
+              in a year makes a lot more of them leave. Big stores barely make anything on each
+              sale, so when they raise prices they don't get to keep all of it.
+            </p>
+            <p>
+              <b>Getting approved</b>Your own investors will say no if more than 45 out of 100
+              futures lose money. You can still talk them into it if you do really well on their
+              questions.
+            </p>
+            <p>
+              <b>Debt</b>Your loan costs 8.5% to 9.5% a year depending on how the questions went,
+              and more if you borrow a lot. Any extra cash pays it down automatically. Each business
+              has a debt limit, and it's never more than 7 years of profit. If you're over the limit
+              when a year ends, the lenders take the company and you get nothing back.
+            </p>
+            <p>
+              <b>Selling</b>Buyers pay more after a good year and less after a bad one. Fees are 2%
+              and taxes are 25%. When the game says profit it means EBITDA, which is what the
+              business makes before loan interest, taxes and wear on the equipment.
+            </p>
+            <p>
+              <b>The Hawk</b>He buys the same company for the same price and gets the same luck as
+              you. He tries about 60 plans every year before he picks one. The more money you risk,
+              the better he plays. He borrows almost as much as he's allowed to, and he has no idea
+              about the hidden problem.
+            </p>
+            <p>
+              <b>Your money</b>You start with $20. Each deal you risk 15%, 35% or 75% of what you
+              have. If the deal makes money, your gain gets multiplied by 3, 5 or 6, since your
+              investors paid for most of it and they give you a cut. If it loses money, you only
+              lose what you risked. You also get a bonus the size of your bet if you make money and
+              beat the Hawk. Finding the hidden problem pays a quarter of your bet. If you skip a
+              deal and it goes bad for whoever bought it, you get 40% of your bet. You always have
+              at least $5 so you can't get knocked out.
+            </p>
+            <p>
+              <b>Moving up</b>The more money you have, the nicer the place you meet in and the
+              bigger the businesses get. You start out fighting over a can of beans at the dump. At
+              $5B you're on a yacht buying the biggest companies in the world. If you lose the money
+              you go back down.
+            </p>
+            <p>
+              <b>What each place does</b>You can go back to any place you've unlocked, and each one
+              lets you do something different. There's nothing extra in the daily deal or your first
+              lesson.
+            </p>
+            <ul>
+              <li><b>Garbage dump.</b> You can open one more file.</li>
+              <li>
+                <b>Garage.</b> Play the Hawk in ping pong. If you win he can't bid as high. If you
+                lose he can bid a little higher.
+              </li>
+              <li>
+                <b>Diner.</b> Buy the guy at the counter a coffee and he'll tell you about how low
+                the Owl will go.
+              </li>
+              <li>
+                <b>Second floor.</b> Jam the printer once and get a different problem that year.
+              </li>
+              <li>
+                <b>Corner office.</b> Look through the telescope and see what the Hawk is about to
+                do. You can do it twice.
+              </li>
+              <li>
+                <b>Penthouse.</b> Push one of your investors in the pool and his question counts as
+                right.
+              </li>
+              <li><b>Casino.</b> Bet some of the company's money on red or black, one time.</li>
+              <li>
+                <b>Jet.</b> After two years you can go look for a buyer in another country. They
+                might pay more, but the gas costs you either way.
+              </li>
+              <li><b>Yacht.</b> Buy two companies together and pick how to combine them.</li>
+            </ul>
+            <p>
+              <b>Daily deal</b>There's one a day and everyone gets the same business with the same
+              luck. You only get one try. You risk 20% and gains count 5 times. The rivals don't use
+              live AI here so it's fair for everybody.
+            </p>
+            <p>
+              <b>Playing a friend</b>Start a match and play the deal. At the end you get a code to
+              send them, or you can just hand them your phone. They get the same business with the
+              same luck, and after each year they see what you picked. Whoever makes more times
+              their money wins. Matches don't change your money and the places don't give you
+              anything extra.
+            </p>
+            <p>
+              <b>They remember you</b>The Hawk remembers your last deal and how many times you've
+              beaten each other. If you bluffed last time, people won't fall for it as easily. If
+              you promised the Owl you'd protect jobs and you got the company, she trusts you a bit
+              more next time.
+            </p>
+            <p>
+              <b>Rewinding</b>This takes back the last thing you did. You get 3, 1 or 0 of them
+              depending on how much you're risking. Once the deal is over you can go back and try
+              other things as much as you want, but your money won't change.
+            </p>
+            <p>
+              <b>Winning</b>You win if you made more times your money than the Hawk did. There are
+              eight endings, and which one you get depends on how you did and what you pick at the
+              end.
+            </p>
+            <p>
+              <b>Your account</b>It's just a username. The game never asks for your email, a
+              password or your real name.
+            </p>
+            <p>
+              <b>AI</b>If live AI is on, Claude plays the rivals, your investors and the Fox, and it
+              counts toward your Claude usage. The math is all regular code. You can play the whole
+              game with the AI turned off.
+            </p>
+            <p>
+              <b>What's real</b>The small shops use typical prices and profits from real ones that
+              got sold, and those numbers come from
+              <a
+                href="https://www.bizbuysell.com/learning-center/industry-valuation-multiples"
+                target="_blank"
+                rel="noopener"
+                >BizBuySell</a
+              >. The big companies use the sales and profit they reported and what they were worth
+              in late 2026. Most of those prices don't count the company's debt. Stock prices change
+              every day, so these are already a little old.
+            </p>
+            <p>
+              <b>What's made up</b>Everything at the dump, the garage and the diner is made up, and
+              so are the chains you've never heard of. The files, the hidden problems, the rivals
+              and everything that happens after you buy are made up for every business, even the
+              real ones. I had to estimate some things too, like how much of the costs are fixed and
+              how bad a bad year gets. None of these companies have anything to do with this game.
+              Please don't use it to make real investments.
+            </p>
+          </div>
+        </details>
+      </section>
+    </dialog>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/businesses.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/accounts.js"></script>
+    <script src="js/surroundings.js"></script>
+    <script src="js/rooms.js"></script>
+    <script src="js/galaxy.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/glossary.js"></script>
+    <script src="js/expert-view.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/sharing.js"></script>
+    <script src="js/about.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
